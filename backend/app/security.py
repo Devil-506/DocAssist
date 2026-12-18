@@ -40,3 +40,12 @@ def bounded_copy(source, target, limit):
         if total > limit:
             raise UploadTooLarge('Document exceeds the configured size limit.')
         target.write(block)
+
+
+def spreadsheet_safe(value):
+    """Protect untrusted textual CSV cells from spreadsheet formula interpretation."""
+    if not isinstance(value, str):
+        return value
+    if value.startswith(("\t", "\r", "\n")) or value.lstrip().startswith(("=", "+", "-", "@", "＝", "＋", "－", "＠")):
+        return "'" + value
+    return value
