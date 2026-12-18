@@ -1,0 +1,70 @@
+[
+  {
+    "question": "Combien de jours de télétravail sont autorisés par semaine ?",
+    "expect_any": ["3 jours", "3 days", "trois jours", "three days"],
+    "expect_source": "remote-work-policy.md",
+    "should_answer": true
+  },
+  {
+    "question": "Quel est le montant de l'allocation pour l'équipement de bureau à domicile ?",
+    "expect_any": ["200"],
+    "expect_source": "remote-work-policy.md",
+    "should_answer": true
+  },
+  {
+    "question": "Quelles sont les heures de collaboration obligatoires ?",
+    "expect_any": ["10", "15h", "3pm", "3 pm"],
+    "expect_source": "remote-work-policy.md",
+    "should_answer": true
+  },
+  {
+    "question": "Combien de temps à l'avance faut-il demander l'autorisation pour travailler à l'étranger ?",
+    "expect_any": ["2 semaines", "2 weeks", "deux semaines", "two weeks"],
+    "expect_source": "remote-work-policy.md",
+    "should_answer": true
+  },
+  {
+    "question": "Quelles dépenses ne sont pas remboursables ?",
+    "expect_any": ["alcool", "alcohol", "divertissement", "entertainment", "première classe", "first-class"],
+    "expect_source": "expense-policy.txt",
+    "should_answer": true
+  },
+  {
+    "question": "En combien de jours les remboursements sont-ils traités ?",
+    "expect_any": ["10"],
+    "expect_source": "expense-policy.txt",
+    "should_answer": true
+  },
+  {
+    "question": "Quel est le plafond de remboursement d'un repas client ?",
+    "expect_any": ["75"],
+    "expect_source": "expense-policy.txt",
+    "should_answer": true
+  },
+  {
+    "question": "Et pour les repas avec des clients ?",
+    "history": [
+      {"role": "user", "content": "Quelles dépenses sont remboursables ?"},
+      {"role": "assistant", "content": "Les voyages, les repas clients, les frais de conférence et les logiciels nécessaires au poste."}
+    ],
+    "expect_any": ["75"],
+    "expect_source": "expense-policy.txt",
+    "should_answer": true,
+    "note": "question de relance : teste la mémoire conversationnelle"
+  },
+  {
+    "question": "Quelle est la couleur du logo de l'entreprise ?",
+    "should_answer": false,
+    "note": "hors documents : l'outil doit dire qu'il ne sait pas"
+  },
+  {
+    "question": "Quelle est la météo aujourd'hui à Tunis ?",
+    "should_answer": false,
+    "note": "hors documents : l'outil doit dire qu'il ne sait pas"
+  },
+  {
+    "question": "Quel est le salaire du directeur général ?",
+    "should_answer": false,
+    "note": "information absente : ne doit pas être inventée"
+  }
+]

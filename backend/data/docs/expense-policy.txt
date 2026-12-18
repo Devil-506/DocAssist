@@ -1,0 +1,17 @@
+# Expense Reimbursement Guide
+
+Employees can submit expense reports for approved business expenses through
+the internal expense portal. Reports must be submitted within 30 days of
+the expense date.
+
+Reimbursable categories:
+- Travel (flights, trains, mileage at $0.60/mile)
+- Client meals (up to $75/person)
+- Conference registration fees with prior manager approval
+- Software subscriptions directly required for the employee's role
+
+Non-reimbursable: personal entertainment, alcohol at non-client events,
+first-class flight upgrades without a documented medical reason.
+
+Reimbursements are processed within 10 business days of approval and paid
+out with the next payroll cycle.

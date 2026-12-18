@@ -1,0 +1,41 @@
+# Runs both services together. Works locally (`docker compose up`) or as a
+# starting point for most Docker-based cloud platforms (Railway, Render,
+# DigitalOcean App Platform, a plain VPS, etc.) — check your platform's docs
+# for whether it reads docker-compose.yml directly or wants each service
+# deployed separately (most do the latter; this file is still useful as a
+# single source of truth for how the services are meant to fit together).
+#
+# Ollama itself is NOT included here — run it on the host machine (or as
+# its own managed service on your cloud platform) and point OLLAMA_HOST at
+# it. Bundling a multi-gigabyte model download into this compose file would
+# make every `docker compose up` re-download it.
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "127.0.0.1:8000:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - DOCASSIST_ENV=${DOCASSIST_ENV:-development}
+      - DOCASSIST_ADMIN_PASSWORD=${DOCASSIST_ADMIN_PASSWORD:?Set DOCASSIST_ADMIN_PASSWORD in root .env}
+      - DOCASSIST_SESSION_SECRET=${DOCASSIST_SESSION_SECRET:?Set DOCASSIST_SESSION_SECRET in root .env}
+      - DOCASSIST_LLM_MODEL=${DOCASSIST_LLM_MODEL:-llama3.2:3b}
+      - DOCASSIST_EMBED_MODEL=${DOCASSIST_EMBED_MODEL:-nomic-embed-text}
+      - OLLAMA_HOST=${OLLAMA_HOST:-http://host.docker.internal:11434}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:5173}
+    volumes:
+      - ./backend/data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

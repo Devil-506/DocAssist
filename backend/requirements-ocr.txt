@@ -1,0 +1,6 @@
+# OPTIONAL — only needed if you turn on DOCASSIST_OCR_ENABLED=true to read
+# scanned PDFs. Install with:  pip install -r requirements-ocr.txt
+# You ALSO need the Tesseract program itself (see README, "OCR").
+pymupdf>=1.24.3
+pytesseract>=0.3.10
+pillow>=10.0
