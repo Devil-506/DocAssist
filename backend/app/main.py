@@ -28,7 +28,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
-from app.security import bounded_copy, UploadTooLarge
+from app.security import bounded_copy, UploadTooLarge, spreadsheet_safe
 from app.config import MAX_UPLOAD_BYTES
 
 logger = logging.getLogger(__name__)
@@ -342,7 +342,7 @@ def export_gaps(_: None = Depends(require_auth)):
     writer = csv.writer(buffer)
     writer.writerow(["question", "times_asked", "last_asked"])
     for g in gaps:
-        writer.writerow([g["question"], g["times_asked"], g["last_asked"]])
+        writer.writerow([spreadsheet_safe(g["question"]), g["times_asked"], spreadsheet_safe(g["last_asked"])])
     buffer.seek(0)
     return StreamingResponse(
         iter([buffer.getvalue()]),
